@@ -7,7 +7,11 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
-app.use(cors());
+
+// Configure CORS to allow requests from your front-end
+app.use(cors({
+  origin: 'http://localhost:5173'
+}));
 
 const isProduction = process.env.NODE_ENV === "production";
 
